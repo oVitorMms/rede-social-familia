@@ -1,0 +1,18 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Capturas geradas pelos testes de interface
+tests/ui/screenshots/
+
+# Segredos: NUNCA versione. (config.js é público e PODE ir ao GitHub;
+# estes arquivos não devem existir no repositório.)
+.env
+.env.*
+supabase/.env
+supabase/.temp/
+*.pem

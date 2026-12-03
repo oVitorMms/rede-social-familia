@@ -1,0 +1,179 @@
+/* =====================================================================
+   tokens.css — DESIGN SYSTEM
+   Todas as decisões visuais (cores, tipografia, espaçamento, sombras,
+   animações) vivem aqui como variáveis CSS. Para personalizar o app,
+   mude estes valores; o resto do CSS só usa as variáveis.
+
+   Contraste: os pares texto/fundo abaixo foram escolhidos para atingir
+   pelo menos 4,5:1 (WCAG AA) para texto normal.
+   ===================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Cores da marca ---------- */
+  --color-primary: #C8441F;          /* terracota: ações principais */
+  --color-primary-hover: #AE3A19;
+  --color-primary-active: #962F13;
+  --color-primary-soft: #FCEAE3;     /* fundo suave para itens ativos */
+  --color-primary-strong: #A33718;   /* texto/ícone da marca sobre fundo claro */
+  --color-on-primary: #FFFFFF;
+
+  /* ---------- Superfícies e bordas ---------- */
+  --color-bg: #FBF7F2;               /* creme: fundo da página */
+  --color-surface: #FFFFFF;          /* cartões, barras */
+  --color-surface-2: #F5EFE8;        /* fundos sutis, hover */
+  --color-border: #E8DFD5;
+  --color-border-strong: #CDBFB0;
+  --color-overlay: rgb(30 20 12 / 0.5);
+
+  /* ---------- Texto ---------- */
+  --color-text: #2B2420;
+  --color-text-muted: #6B5F57;
+  --color-text-faint: #7A6E65;
+
+  /* ---------- Estados ---------- */
+  --color-success: #2F7A57;
+  --color-success-soft: #E3F2EA;
+  --color-on-success: #FFFFFF;
+  --color-warning: #8A5A00;
+  --color-warning-soft: #FFF1D6;
+  --color-danger: #B3261E;
+  --color-danger-soft: #FCE8E6;
+  --color-on-danger: #FFFFFF;
+  --color-info: #2E5FA3;
+  --color-info-soft: #E5EEFA;
+  --color-focus: #2F6FDE;
+
+  /* ---------- Avatares (8 pares fundo/texto) ---------- */
+  --av0-bg: #FCE0D6; --av0-fg: #8A2E12;
+  --av1-bg: #E1EEDD; --av1-fg: #2D5B35;
+  --av2-bg: #DCE8F6; --av2-fg: #234B80;
+  --av3-bg: #F6E5C8; --av3-fg: #70480A;
+  --av4-bg: #EBDDF3; --av4-fg: #583175;
+  --av5-bg: #D8EEEC; --av5-fg: #1F5B57;
+  --av6-bg: #F6DCE6; --av6-fg: #7C2447;
+  --av7-bg: #E6E3D6; --av7-fg: #4A4630;
+
+  /* ---------- Tipografia ----------
+     Pilha de fontes do sistema (rápida e sem requisições externas).
+     Para usar uma fonte própria, hospede os arquivos em assets/fonts
+     e declare @font-face em css/base.css. */
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui,
+               -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Espaçamento (escala de 4px) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* ---------- Raios ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 999px;
+
+  /* ---------- Sombras (suaves e quentes) ---------- */
+  --shadow-sm: 0 1px 2px rgb(60 40 20 / 0.06), 0 1px 3px rgb(60 40 20 / 0.08);
+  --shadow-md: 0 4px 14px rgb(60 40 20 / 0.09), 0 2px 4px rgb(60 40 20 / 0.06);
+  --shadow-lg: 0 18px 44px rgb(60 40 20 / 0.18), 0 4px 10px rgb(60 40 20 / 0.08);
+
+  /* ---------- Movimento ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---------- Layout ---------- */
+  --sidebar-width: 15.5rem;
+  --topbar-height: 3.5rem;
+  --bottomnav-height: 4.25rem;
+  --content-width: 44rem;
+  --content-width-wide: 70rem;
+
+  /* ---------- Camadas ---------- */
+  --z-topbar: 20;
+  --z-bottomnav: 30;
+  --z-banner: 40;
+  --z-toast: 60;
+}
+
+/* ---------- Modo escuro (segue a preferência do sistema) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #F08A67;
+    --color-primary-hover: #F4A184;
+    --color-primary-active: #F7B49B;
+    --color-primary-soft: #3A2218;
+    --color-primary-strong: #FFB59B;
+    --color-on-primary: #2D1106;
+
+    --color-bg: #1C1713;
+    --color-surface: #26201B;
+    --color-surface-2: #2F2822;
+    --color-border: #3D342C;
+    --color-border-strong: #54483D;
+    --color-overlay: rgb(0 0 0 / 0.6);
+
+    --color-text: #F4ECE5;
+    --color-text-muted: #BDB0A5;
+    --color-text-faint: #A09388;
+
+    --color-success: #6CCB9B;
+    --color-success-soft: #1D3A2D;
+    --color-on-success: #0C2218;
+    --color-warning: #F0C068;
+    --color-warning-soft: #3D2E10;
+    --color-danger: #FF8A80;
+    --color-danger-soft: #4A1F1C;
+    --color-on-danger: #3A0906;
+    --color-info: #8DB6F0;
+    --color-info-soft: #1D2E48;
+    --color-focus: #7FAAFF;
+
+    --av0-bg: #4A2417; --av0-fg: #FFC4AE;
+    --av1-bg: #243B28; --av1-fg: #BFE3C0;
+    --av2-bg: #1F344F; --av2-fg: #B6D3F5;
+    --av3-bg: #473415; --av3-fg: #F3D49A;
+    --av4-bg: #38244A; --av4-fg: #DCC3F0;
+    --av5-bg: #1B3C3A; --av5-fg: #A9DDD9;
+    --av6-bg: #4A1F31; --av6-fg: #F5BDD2;
+    --av7-bg: #3A3726; --av7-fg: #D8D3B6;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 14px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 18px 44px rgb(0 0 0 / 0.55);
+  }
+}
+
+/* ---------- Movimento reduzido: respeita a preferência do sistema ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}

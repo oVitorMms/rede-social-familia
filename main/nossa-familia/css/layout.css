@@ -1,0 +1,212 @@
+/* =====================================================================
+   layout.css — estrutura do app (mobile-first)
+
+   Celular (< 900px):  barra superior + conteúdo + barra de navegação inferior.
+   Desktop (≥ 900px):  barra lateral fixa + conteúdo centralizado.
+   ===================================================================== */
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app__column {
+  min-width: 0; /* permite que filhos com overflow rolem em vez de esticar */
+}
+
+/* ---------- Marca (logotipo + nome) ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.brand__name {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Barra superior (celular) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: calc(var(--topbar-height) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) var(--space-4) 0;
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- Área principal ---------- */
+.main {
+  padding: var(--space-5) var(--space-4)
+           calc(var(--bottomnav-height) + env(safe-area-inset-bottom, 0px) + var(--space-8));
+}
+
+.page {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.page--wide {
+  max-width: var(--content-width-wide);
+}
+
+/* ---------- Barra de navegação inferior (celular) ---------- */
+.bottom-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: var(--z-bottomnav);
+  display: flex;
+  height: calc(var(--bottomnav-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.bottom-nav__link {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 3rem;
+  padding: var(--space-2) 0;
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+/* Indicador no topo do item ativo */
+.bottom-nav__link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 2rem;
+  height: 3px;
+  border-radius: 0 0 var(--radius-full) var(--radius-full);
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.bottom-nav__link[aria-current="page"] {
+  color: var(--color-primary-strong);
+}
+
+.bottom-nav__link[aria-current="page"]::before {
+  transform: scaleX(1);
+}
+
+.bottom-nav__link:active .icon {
+  transform: scale(0.92);
+}
+
+/* ---------- Barra lateral (desktop) ---------- */
+.sidebar {
+  display: none;
+}
+
+.sidebar__nav ul {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.sidebar__link:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.sidebar__link[aria-current="page"] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.sidebar__footer {
+  margin-top: auto;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sidebar__footer:empty {
+  display: none;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .app {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    height: 100vh;
+    height: 100dvh;
+    padding: var(--space-6) var(--space-4);
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+  }
+
+  .sidebar .brand {
+    padding: 0 var(--space-2);
+  }
+
+  .topbar,
+  .bottom-nav {
+    display: none;
+  }
+
+  .main {
+    padding: var(--space-10) var(--space-8) var(--space-12);
+  }
+}
+
+/* ---------- Telas largas: mais respiro ---------- */
+@media (min-width: 1280px) {
+  .main {
+    padding-inline: var(--space-12);
+  }
+}
